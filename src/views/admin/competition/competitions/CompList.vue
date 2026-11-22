@@ -75,7 +75,7 @@ export default {
   data() {
     return {
       form: {
-        familyId: '',
+        competitionFamilyId: '',
         familyName: '',
       },
       selected: this.selectedFamily,

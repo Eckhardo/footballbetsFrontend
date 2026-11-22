@@ -116,10 +116,10 @@ export default {
 
     },
     async retrieveCompsForFamily(payload) {
-      this.selectedFamId = payload.familyId;
+      this.selectedFamId = payload.competitionFamilyId;
       console.log("retrieveCompsForFamily", JSON.stringify(payload));
       try {
-        const compResponse = await CompDataService.findAllCompsByFamId(payload.familyId);
+        const compResponse = await CompDataService.findAllCompsByFamId(payload.competitionFamilyId);
         this.competitions = compResponse.data;
         await this.updateSelectedFamily();
       } catch (error) {
@@ -129,7 +129,7 @@ export default {
 
     async saveCompetition(competition) {
       this.isVisible = false;
-      this.selectedFamId = competition.familyId;
+      this.selectedFamId = competition.competitionFamilyId;
       console.log("saveCompetition:", JSON.stringify(competition));
       if (competition.id) {
         // Update competition

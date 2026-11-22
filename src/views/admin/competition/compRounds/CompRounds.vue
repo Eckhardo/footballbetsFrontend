@@ -118,7 +118,7 @@ export default {
     },
     async retrieveRoundsForCompetition(payload) {
 
-      this.selectedCompId = payload.compId;
+      this.selectedCompId = payload.competitionId;
       console.log("retrieveRoundsForCompetition", JSON.stringify(this.selectedCompId));
       try {
         const roundResponse = await CompRoundDataService.findByCompId(this.selectedCompId);
@@ -133,7 +133,7 @@ export default {
     async saveCompRound(compRound) {
 
       console.log("saveCompRound", JSON.stringify(compRound));
-      this.selectedCompId = compRound.compId;
+      this.selectedCompId = compRound.competitionId;
       this.isVisible = false;
       if (compRound.id) {
         // Update compRound

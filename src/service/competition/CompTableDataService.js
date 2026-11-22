@@ -7,7 +7,7 @@ class CompTableDataService {
         return http.get(`/compTable/search`,
             {
                 params: {
-                    compId: compId,
+                    competitionId: compId,
                     startSpieltag: startSpieltag,
                     endSpieltag: endSpieltag,
                     isHeimOrGast: isHeimOrGast

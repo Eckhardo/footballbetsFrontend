@@ -66,10 +66,10 @@ export default {
   },
 
   computed: {
-    ...mapState(useUmsInfoStore, {compId: 'defaultCompetitionId'}),
+    ...mapState(useUmsInfoStore, {competitionId: 'defaultCompetitionId'}),
   },
   mounted() {
-    this.selectedCompId = this.compId;
+    this.selectedCompId = this.competitionId;
     console.log("compId::", this.selectedCompId);
     this.retrieveData();
   },

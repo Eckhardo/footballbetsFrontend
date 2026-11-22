@@ -44,7 +44,7 @@ export default {
 
 
   computed: {
-    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', compId: 'defaultCompetitionId'}),
+    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', competitionId: 'defaultCompetitionId'}),
   },
   data() {
     return {
@@ -59,14 +59,14 @@ export default {
 
     async retrieveCompData() {
       try {
-        const response = await FamilyDataService.findFamilyByCompId(this.compId);
+        const response = await FamilyDataService.findFamilyByCompId(this.competitionId);
         this.compFamily = response.data;
       } catch (error) {
         console.log("ERROR family {}", error);
       }
 
       try {
-        const responseComp = await CompDataService.get(this.compId)
+        const responseComp = await CompDataService.get(this.competitionId)
         this.competition = responseComp.data;
         this.compName = this.competition.name;
       } catch (error) {
@@ -74,14 +74,14 @@ export default {
       }
 
       try {
-        const responseRound = await CompRoundDataService.findByCompId(this.compId);
+        const responseRound = await CompRoundDataService.findByCompId(this.competitionId);
         this.compRounds = responseRound.data;
       } catch (error) {
         console.log("ERROR round {}", error);
       }
 
       try {
-        const responseMatchday = await MatchdayDataService.getMatchdaysByCompId(this.compId);
+        const responseMatchday = await MatchdayDataService.getMatchdaysByCompId(this.competitionId);
         this.matchdays = responseMatchday.data;
       } catch (error) {
         console.log("ERROR  matchdays{}", error);

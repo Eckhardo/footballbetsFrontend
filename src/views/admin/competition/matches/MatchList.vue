@@ -80,7 +80,7 @@
 </template>
 
 <script>
-import {formatGermanDate} from "../../../../util/DateFromatter.js";
+import {formatGermanDate} from "@/util/DateFromatter.js";
 
 export default {
   name: 'MatchList',

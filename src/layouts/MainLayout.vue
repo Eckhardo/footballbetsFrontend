@@ -49,7 +49,7 @@ export default {
     return {}
   },
   computed: {
-    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', compId: 'defaultCompetitionId'}),
+    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', competitionId: 'defaultCompetitionId'}),
   },
   methods: {
 

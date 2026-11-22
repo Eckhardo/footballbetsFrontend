@@ -64,7 +64,7 @@ export default {
         firstMatchdayNumber: this.selectedRound.firstMatchday,
         lastMatchdayNumber: this.selectedRound.firstMatchday + this.selectedRound.matchdaysSize - 1,
         compRoundName: "",
-        compRoundId: null
+        competitionRoundId: null
       },
 
       sharedRound: this.selectedRound, // The data property shared by both forms
@@ -96,7 +96,7 @@ export default {
         id: null,
         firstMatchdayNumber: 1,
         lastMatchdayNumber: 34,
-        compRoundId: null,
+        competitionRoundId: null,
         compRoundName: null,
       };
       this.dateError = null;

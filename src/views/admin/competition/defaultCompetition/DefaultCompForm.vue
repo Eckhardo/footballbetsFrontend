@@ -58,19 +58,19 @@ export default {
     return {umsInfoStore}
   },
   mounted() {
-    this.selectedCompId = this.compId;
+    this.selectedCompId = this.competitionId;
     this.retrieveCompFamilies();
 
 
   },
 
   computed: {
-    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', compId: 'defaultCompetitionId'}),
+    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', competitionId: 'defaultCompetitionId'}),
   },
   data() {
     return {
       form: {
-        familyId: null,
+        competitionFamilyId: null,
         familyName: null,
         competitionId: null,
         competitionName: null
@@ -119,7 +119,7 @@ export default {
           this.form.familyName = this.selectedCompFamily.name;
           console.log("retrieved CompFamily:", JSON.stringify(this.selectedCompFamily));
           for (const comp of this.competitions) {
-            if (comp.familyId === this.form.familyId) {
+            if (comp.competitionFamilyId === this.form.competitionFamilyId) {
               this.selectedCompetition = comp;
 
             }
@@ -139,7 +139,7 @@ export default {
             if (comp.id === this.selectedCompId) {
               console.log("selectedComp", JSON.stringify(comp));
               this.selectedCompetition = comp;
-              this.selectedFamId = comp.familyId;
+              this.selectedFamId = comp.competitionFamilyId;
             }
           }
         }

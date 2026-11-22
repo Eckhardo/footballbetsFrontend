@@ -12,7 +12,7 @@
           <div class="col-auto">
             <label for="theDate" class="form-label fw-bold">Anpfiff Datum</label>
             <input type="text" class="form-control  w-auto border border-3 " id="theDate"
-                   v-model="form.anpfiffDate" @change="validateDate" required>
+                   v-model=" form.anpfiffDate" @change="validateDate" required>
             <p v-if="dateError" style="color: red;">
               {{ dateError }}
             </p>
@@ -110,7 +110,7 @@ export default {
       form: {
         id: null,
         spielNumber: '',
-        startDate: formatGermanDate(new Date()),
+        anpfiffDate:null,
         spieltagNumber: null,
         spieltagId: null,
         heimTore: null,
@@ -166,7 +166,7 @@ export default {
         spielNumber: '',
         spieltagNumber: null,
         spieltagId: null,
-        anpfiffDate: formatGermanDate((formatDateTime(new Date()))),
+        anpfiffDate: formatGermanDate(new Date()),
         heimTore: null,
         gastTore: null,
         stattgefunden: false,

@@ -76,7 +76,7 @@ export default {
         winMultiplicator: '3',
         remisMultiplicator: '1',
         familyName: "",
-        familyId: null
+        competitionFamilyId: null
       },
 
       sharedFamily: this.selectedFamily, // The data property shared by both forms
@@ -102,16 +102,16 @@ export default {
   },
   methods: {
     handleSubmit() {
-      this.form.familyId = this.sharedFamily.id;
+      this.form.competitionFamilyId = this.sharedFamily.id;
       this.form.familyName = this.sharedFamily.name;
       this.$emit('save-competition', {...this.form});
       this.resetForm();
     },
     resetForm() {
-      this.form = {id: null, name: '', description: '', familyId: null};
+      this.form = {id: null, name: '', description: '', competitionFamilyId: null};
     },
     handleFamilyChange(event) {
-      this.form.familyId = this.sharedFamily.id;
+      this.form.competitionFamilyId = this.sharedFamily.id;
       this.form.familyName = this.sharedFamily.name;
 
 

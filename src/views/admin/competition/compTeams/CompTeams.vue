@@ -74,15 +74,15 @@ export default {
   },
 
   computed: {
-    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', compId: 'defaultCompetitionId'}),
+    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', competitionId: 'defaultCompetitionId'}),
   },
   methods: {
     async retrieveCompTeams() {
       console.log("retrieve compTeams");
       try {
-        const compResponse = await CompDataService.get(this.compId);
+        const compResponse = await CompDataService.get(this.competitionId);
         this.comp = compResponse.data;
-        const response = await CompTeamDataService.findAllRegAndUnregForComp(this.compId);
+        const response = await CompTeamDataService.findAllRegAndUnregForComp(this.competitionId);
         this.compTeams = response.data;
         this.isVisible = false;
 

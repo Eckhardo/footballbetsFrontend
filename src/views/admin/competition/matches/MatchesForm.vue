@@ -61,7 +61,7 @@ export default {
   data() {
     return {
       form: {
-        compRoundId: null,
+        competitionRoundId: null,
         heimTeamId: null,
         gastTeamId: null,
       },
@@ -79,7 +79,7 @@ export default {
     },
     resetForm() {
       this.form = {
-        compRoundId: null,
+        competitionRoundId: null,
         heimTeamId: null,
         gastTeamId: null,
 

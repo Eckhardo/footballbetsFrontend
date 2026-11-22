@@ -99,7 +99,7 @@ export default {
   data() {
     return {
       form: {
-        compId: '',
+        competitionId: '',
         compName: '',
       },
       selected: this.selectedComp,
@@ -109,7 +109,7 @@ export default {
   methods: {
 
     handleCompChange(event) {
-      this.form.compId = this.selected.id;
+      this.form.competitionId = this.selected.id;
       this.form.compName = this.selected.name;
 
       this.$emit('select-competition', {...this.form});

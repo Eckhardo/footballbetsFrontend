@@ -128,7 +128,7 @@ export default {
 
   mounted() {
     console.log("mounted: set compId from pinia to local writable id");
-    this.selectedCompId = this.compId;
+    this.selectedCompId = this.competitionId;
     this.retrieveData();
     this.retrieveTable();
   },
@@ -136,7 +136,7 @@ export default {
     if (this.timer) clearTimeout(this.timer);
   },
   computed: {
-    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', compId: 'defaultCompetitionId'}),
+    ...mapState(useUmsInfoStore, {username: 'username', loggedIn: 'loggedIn', competitionId: 'defaultCompetitionId'}),
   },
   data() {
     return {

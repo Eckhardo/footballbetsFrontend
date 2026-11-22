@@ -48,6 +48,8 @@ const handleSave = async (payload) => {
     } catch (err) {
       console.error("ERROR update item", err);
       setError(saveMessage(err));
+    } finally {
+      payload = null;
     }
   } else {
     try {

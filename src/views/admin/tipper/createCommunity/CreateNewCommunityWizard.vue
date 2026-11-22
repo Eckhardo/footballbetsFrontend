@@ -132,7 +132,7 @@ const submitForm = async () => {
   const submitForm = {
     commName: name,
     commDescription: description,
-    compId: competition.id,
+    competitionId: competition.id,
     compName: competition.name,
     tipperUserName,
     tipperIds,
@@ -146,14 +146,14 @@ const submitForm = async () => {
 
       const commMemb = response.data;
       console.info("overview: ", commMemb);
-      umsInfoStore.setCompId(commMemb.compId);
+      umsInfoStore.setCompId(commMemb.competitionId);
       umsInfoStore.setCommId(commMemb.commId);
       // Navigation zu einer Route mit Namen und Parametern
       router.push({
         path: commMemb.commName,
         params: {
           commId: commMemb.commId,
-          compId: commMemb.compId
+          competitionId: commMemb.competitionId
         }
       })
 

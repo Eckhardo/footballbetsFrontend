@@ -90,7 +90,7 @@ export default {
         matchdaysSize: 1,
         firstMatchday: 1,
         compName: "",
-        compId: null
+        competitionId: null
       },
 
       sharedComp: this.selectedComp,
@@ -115,7 +115,7 @@ export default {
   methods: {
     handleSubmit() {
 
-      this.form.compId = this.sharedComp.id;
+      this.form.competitionId = this.sharedComp.id;
       this.form.compName = this.sharedComp.name;
       console.log("save form", JSON.stringify(this.form));
       this.$emit('save-compRound', {...this.form});
@@ -127,7 +127,7 @@ export default {
         name: '',
         roundNumber: '',
         hasGroups: false,
-        compId: null,
+        competitionId: null,
         compName: null,
         matchdaysSize: 1,
         teamsSize: 1,
@@ -136,7 +136,7 @@ export default {
     },
     handleCompChange(event) {
       console.log("handleCompChange: sharedComp", JSON.stringify(this.sharedComp));
-      this.form.compId = this.sharedComp.id;
+      this.form.competitionId = this.sharedComp.id;
       this.form.compName = this.sharedComp.name;
       console.log("handleCompChange", JSON.stringify(this.form));
 

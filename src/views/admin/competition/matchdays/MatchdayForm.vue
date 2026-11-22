@@ -66,7 +66,7 @@ export default {
         id: null,
         spieltagNumber: '',
         startDate: formatGermanDate(new Date()),
-        competitionRoundId: null
+        competitionRoundId:  this.selectedRound.id
       },
 
       sharedRound: this.selectedRound,
@@ -107,8 +107,8 @@ export default {
       this.form = {
         id: null,
         spieltagNumber: '',
-        startDate: formatGermanDate((formatDateTime(new Date()))),
-        compRoundId: null,
+        startDate: formatGermanDate(new Date()),
+        competitionRoundId:  this.selectedRound.id,
         compRoundName: null,
       };
       this.dateError = null;

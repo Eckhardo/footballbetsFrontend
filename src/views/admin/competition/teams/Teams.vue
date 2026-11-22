@@ -47,7 +47,7 @@ export default {
     if (this.timer) clearTimeout(this.timer);
   },
   mounted() {
-    this.selectedCompId = this.compId;
+    this.selectedCompId = this.competitionId;
     this.selectedCountry = this.country;
     this.retrieveTeams();
 
@@ -66,7 +66,7 @@ export default {
   },
 
   computed: {
-    ...mapState(useUmsInfoStore, {country: 'defaultCountry', compId: 'defaultCompetitionId'}),
+    ...mapState(useUmsInfoStore, {country: 'defaultCountry', competitionId: 'defaultCompetitionId'}),
   },
   methods: {
     async retrieveTeams() {
