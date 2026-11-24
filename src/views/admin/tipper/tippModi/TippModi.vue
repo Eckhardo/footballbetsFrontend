@@ -1,8 +1,8 @@
 <template>
   <div v-if="loggedIn && loaded" class="container mt-5">
     <!--  Form for Update -->
-    <TippModusForm v-if="formData.isVisible" v-bind:tippModusReference="tippModusReference"
-                   v-bind:tippModi="formData.tippModi"
+    <TippModusForm v-if="formData.isVisible"
+                   v-bind:tippModi="tippModusTypes"
                    v-bind:item="formData.editingItem" @save-item="handleSave"/>
     <!--  List for Read/Edit -->
     <TippModusList v-if="! formData.isVisible" v-bind:type="formData.tippModusType" v-bind:items="formData.tippModi"
@@ -31,6 +31,7 @@ const umsInfoStore = useUmsInfoStore();
 const {loggedIn, path} = storeToRefs(umsInfoStore);
 const loaded = ref(false);
 const tippModusReference = ref(null);
+const tippModusTypes= ref(null);
 const formData = ref(
     {
       community: null,
@@ -119,7 +120,15 @@ const retrieveTippModi = async () => {
     setError(saveMessage(e));
   }
 }
-
+const fetchTippModi = async () => {
+  try {
+    const response = await TippModusDataService.getModiTypes(formData.value.community.id);
+    tippModusTypes.value = response.data;
+  } catch (err) {
+    console.error("ERROR retrieve tippModi", JSON.stringify(err));
+    setError(saveMessage(err));
+  }
+}
 
 onMounted(async () => {
   console.log("onMounted()");
@@ -127,6 +136,8 @@ onMounted(async () => {
   if (loggedIn.value) {
     formData.value.communityNotFound = false;
     await retrieveTippModi();
+    await fetchTippModi();
+
   }
 })
 </script>

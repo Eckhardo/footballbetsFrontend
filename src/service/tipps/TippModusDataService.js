@@ -1,8 +1,8 @@
 import http from "../http-common.js";
 
 class TippModusDataService {
-    getModiTypes() {
-        return http.get(`/tippModus/types`);
+    getModiTypes(id) {
+        return http.get(`/tippModus/types/${id}`);
     }
     getModiForCommunity(communityId) {
         return http.get(`/tippModus?communityId=${communityId}`);
@@ -24,15 +24,7 @@ class TippModusDataService {
 
     update(id, modus) {
         console.log("Update modus id", id);
-        if(modus.type==='ResultTipp'){
-            return http.put(`/tippModus/result/${id}`, modus);
-        }
-        else if(modus.type==='PointTipp'){
-            return http.put(`/tippModus/point/${id}`, modus);
-        }
-        else if(modus.type==='TotoTipp'){
-            return http.put(`/tippModus/toto/${id}`, modus);
-        }
+             return http.put(`/tippModus/${id}`, modus);
 
 
     }

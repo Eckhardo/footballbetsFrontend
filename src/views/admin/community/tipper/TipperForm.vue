@@ -67,7 +67,9 @@ const initialForm = {
   username: '',
   email: '',
   passwort: '',
-  passwortHint: ''
+  passwortHint: '',
+  communityAdmin:false,
+  competitionAdmin:false
 };
 
 // Initialize with a shallow copy

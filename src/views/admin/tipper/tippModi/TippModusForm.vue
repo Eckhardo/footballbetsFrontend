@@ -6,8 +6,12 @@
       <div class="row g-4 mb-3">
         <div class="col-auto">
           <label for="name" class="form-label  fw-bold">Type</label>
-          <input type="text" class="form-control  w-auto border border-3 " id="name"
-                 v-model="formData.type" readonly>
+          <select id="compId" class="form-select  w-auto border border-3 " v-model="selectedType"
+                  @change="handleTypeChange" required>
+            <option v-for="modus in currentModi" :value="modus" :key="modus.type">
+              {{ modus.type }}
+            </option>
+          </select>
         </div>
         <div class="col-auto">
           <label for="name" class="form-label  fw-bold">Name</label>
@@ -20,18 +24,18 @@
           <input type="number" class="form-control  w-auto border border-3 " id="deadline"
                  v-model="formData.deadline" min="0">
         </div>
-        <div v-if="modusReference.type==='ResultTipp'" class="col-auto">
+        <div v-if="selectedType.type==='ResultTipp'" class="col-auto">
           <label for="tendencyPoints" class="form-label  fw-bold">Tendenz Punkte</label>
           <input type="number" class="form-control  w-auto border border-3 " id="tendencyPoints"
                  v-model="formData.tendencyPoints" min="1">
         </div>
-        <div v-if="modusReference.type==='ResultTipp'" class="col-auto">
+        <div v-if="selectedType.type==='ResultTipp'" class="col-auto">
           <label for="bonusPoints" class="form-label  fw-bold">Bonus Punkte</label>
           <input type="number" class="form-control  w-auto border border-3 " id="bonusPoints"
                  v-model="formData.bonusPoints" min="0">
         </div>
 
-        <div v-if="modusReference.type==='PointTipp'" class="col-auto">
+        <div v-if="selectedType.type==='PointTipp'" class="col-auto">
           <label for="totalPoints" class="form-label  fw-bold">Gesamte Punkte</label>
           <input type="number" class="form-control  w-auto border border-3 " id="totalPoints"
                  v-model="formData.totalPoints" min="1">
@@ -53,10 +57,6 @@ const props = defineProps({
   item: {
     type: Object,
     required: true
-  },
-  tippModusReference: {
-    type: Object,
-    required: true
   }
   ,
   tippModi: {
@@ -64,8 +64,6 @@ const props = defineProps({
     default: () => []
   }
 });
-const modusReference = toRef(props, 'tippModusReference');
-const currentModi = toRef(props, 'tippModi');
 
 const initialForm = {
   id: '',
@@ -79,8 +77,11 @@ const initialForm = {
   totalPoints: ''
 };
 const editing = ref(false);
+const selectedType=ref(null);
 // Initialize with a shallow copy
 const formData = ref({...initialForm})
+
+const currentModi = toRef(props, 'tippModi');
 
 const resetForm = () => {
   // Simple and clean reset
@@ -91,9 +92,7 @@ const emit = defineEmits(['save-item']);
 
 const handleSubmit = () => {
 
-
   emit('save-item', formData.value)
-
 
 }
 const validate = (value) => {
@@ -112,7 +111,12 @@ const handleError = (message) => {
   }
   setError(saveMessage(error));
 }
+const handleTypeChange=(event)=>{
+  console.log("selectedType:", JSON.stringify(selectedType.value));
+  console.log("handleTypeChange:", JSON.stringify(formData.value.type));
 
+  console.log("selectedType:", JSON.stringify(selectedType.value.type));
+}
 
 const isDuplicate = (name) => {
   for (const modus in currentModi.value) {
@@ -131,15 +135,13 @@ watch(
         console.log(":new item", JSON.stringify(newItem));
         // Tiefenkopie erstellen, um Referenzen zu trennen
         formData.value = {...newItem};
-
         editing.value = true;
       } else {
         console.log("newItem");
         resetForm();
         editing.value = false;
-        formData.value.type = modusReference.value.type;
-        formData.value.commId = modusReference.value.commId;
-        formData.value.commName = modusReference.value.commName;
+        selectedType.value=currentModi.value[0];
+
       }
     },
     {immediate: true, deep: true}
