@@ -27,7 +27,7 @@ const model = defineModel({type: Object, required: true});
             :value="item"
             v-model="model.selectedTippModus"
         /></td>
-        <td>{{ item.name }}</td>
+        <td>{{ item.type }}</td>
         <td style="
       width: 50ch;
       max-width: 50ch;

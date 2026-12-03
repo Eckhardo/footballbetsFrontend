@@ -122,7 +122,7 @@ const retrieveTippModi = async () => {
 }
 const fetchTippModi = async () => {
   try {
-    const response = await TippModusDataService.getModiTypes(formData.value.community.id);
+    const response = await TippModusDataService.getModiForCommunity(formData.value.community.id);
     tippModusTypes.value = response.data;
   } catch (err) {
     console.error("ERROR retrieve tippModi", JSON.stringify(err));
