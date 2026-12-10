@@ -132,7 +132,7 @@ const submitForm = async () => {
   const submitForm = {
     commName: name,
     commDescription: description,
-    competitionId: competition.id,
+    compId: competition.id,
     compName: competition.name,
     tipperUserName,
     tipperIds,

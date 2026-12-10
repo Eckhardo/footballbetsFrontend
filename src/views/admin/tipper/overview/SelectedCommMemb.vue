@@ -69,7 +69,7 @@ import {saveMessage} from "@/util/errorMessages.js";
 import TipperDataService from "../../../../service/community/TipperDataService.js";
 // 2. Access the current path string (e.g., "/Bulitipper")
 const umsInfoStore = useUmsInfoStore();
-const {loggedIn, userId} = storeToRefs(umsInfoStore);
+const {loggedIn, userId,defaultCompetitionId} = storeToRefs(umsInfoStore);
 const props = defineProps({
   commName: {
     type: String,
@@ -122,7 +122,7 @@ const retrieveCommMemb = async () => {
   try {
     const response = await CommMembDataService.findByCommIdAndTipperId(formData.value.community.id, userId.value);
     if (response.status === 200) {
-      formData.value.commMemb = response.data;
+      formData.value.commMemb = response.data[0];
       console.info(" formData.value.commMemb id::", formData.value.commMemb.id);
 
       umsInfoStore.setCommMembId(formData.value.commMemb.id);
@@ -141,9 +141,9 @@ const retrieveCommMemb = async () => {
 
 const retrieveCompetition = async () => {
 
-  console.info("retrieveCompetition()", formData.value.community.id);
+  console.info("retrieveCompetition()", defaultCompetitionId.value);
   try {
-    const response = await CompDataService.get(formData.value.community.id);
+    const response = await CompDataService.get(defaultCompetitionId.value);
     if (response.status === 200) {
       formData.value.competition = response.data;
       umsInfoStore.setCompId(formData.value.competition.id);
