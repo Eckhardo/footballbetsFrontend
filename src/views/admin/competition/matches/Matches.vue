@@ -176,7 +176,7 @@ export default {
           this.triggerMessage();
           await this.retrieveMatches();
           await this.updateMatchday();
-        } else if (response.status === 400) {
+        } else if (response.status === 400 || response.status === 422) {
           console.log("response::", JSON.stringify(response));
         }
       } catch (error) {
@@ -208,6 +208,13 @@ export default {
         } catch
             (error) {
           console.error("ERROR update match {}", error);
+          const data = saveMessage(error);
+          this.errorMessage = data.errorMessage;
+          this.errorDetails = data.errorDetails;
+          this.message = data.message;
+          if (this.errorMessage) {
+            this.triggerAlert();
+          }
         } finally {
           TippEqualizerDataService.equalizeTippForMatchday(this.matchdayId);
         }
@@ -221,6 +228,7 @@ export default {
             await this.updateMatchday();
             this.message = "Einträge wurden gespeichert."
             this.triggerMessage();
+            TippEqualizerDataService.equalizeTippForMatchday(this.matchdayId);
           }
         } catch (error) {
           console.error("ERROR create match {}", error);
@@ -231,8 +239,6 @@ export default {
           if (this.errorMessage) {
             this.triggerAlert();
           }
-        } finally {
-          TippEqualizerDataService.equalizeTippForMatchday(this.matchdayId);
         }
       }
       this.editingMatch = null; // Clear editing state

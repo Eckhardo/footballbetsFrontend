@@ -13,8 +13,8 @@
 
           }"
           >
-            <template #sourceheader><b style=" padding-left:10px;">Verfügbar:</b></template>
-            <template #targetheader><b style=" padding-left:10px;">Ausgewählt:</b></template>
+            <template #sourceheader><b style=" padding-left:10px;">Ausgewählt:</b></template>
+            <template #targetheader><b style=" padding-left:10px;">Verfügbar:</b></template>
             <template #item="slotProps">
               <div class=" p-1 align-items-center gap-3">
 
@@ -60,7 +60,6 @@ export default {
     compTeams: {
       handler(newItems) {
         if (newItems) {
-          console.log("Child watch compTeams");
           this.myCompTeams = newItems;
         }
       },

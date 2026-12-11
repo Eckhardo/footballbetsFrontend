@@ -1,10 +1,7 @@
 import http from "@/service/http-common.js";
 
 class TeamDataService {
-    getAll() {
-        console.log("Getting all teams");
-        return http.get("/teams");
-    }
+
 
     get(id) {
         return http.get(`/compTeam/${id}`);
@@ -15,13 +12,8 @@ class TeamDataService {
         return http.post("/compTeams", data);
     }
 
-    update(id, data) {
-        console.log("Update team id", id);
-        return http.put(`/compTeam/${id}`, data);
-    }
-
     delete(id) {
-        return http.delete(`/compTeam/${id}`);
+        return http.delete(`/compTeams/${id}`);
     }
 
     findAllForComp(compId) {

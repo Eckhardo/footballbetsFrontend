@@ -11,9 +11,9 @@ const saveMessage = (error) => {
         console.log("saveMessage:problem ", JSON.stringify(problem));
         // 1. Extract standard RFC 7807 fields
 
-        data.errorMessage = problem.title;
-        data.errorDetails = problem.detail;
-        data.message = problem.message;
+        data.errorMessage = problem.status + ': ' + problem.error;
+        data.errorDetails = problem.message;
+        data.message = problem.path;
 
 
     }
