@@ -1,7 +1,6 @@
 <template>
   <div class="bets-container">
     <h5>TippModus {{ editing ? 'ändern' : 'hinzufügen' }}</h5>
-
     <form @submit.prevent="handleSubmit">
       <div class="row g-4 mb-3">
         <div class="col-auto">
@@ -56,22 +55,25 @@ import {saveMessage} from "@/util/errorMessages.js";
 const props = defineProps({
   item: {
     type: Object,
-    required: true
-  }
-  ,
+    required: false
+  },
   tippModi: {
     type: Array,
     default: () => []
+  },
+  communityId:{
+    type: Number,
+    required: true
   }
 });
 
 const initialForm = {
   id: '',
+  modus:'',
   name: '',
   type: '',
   deadline: 0,
-  commId: '',
-  commName: '',
+  communityId: '',
   selectedTippModus: '',
   bonusPoints: '',
   totalPoints: ''
@@ -82,6 +84,7 @@ const selectedType=ref(null);
 const formData = ref({...initialForm})
 
 const currentModi = toRef(props, 'tippModi');
+const commId = toRef(props, 'communityId');
 
 const resetForm = () => {
   // Simple and clean reset
@@ -113,9 +116,7 @@ const handleError = (message) => {
 }
 const handleTypeChange=(event)=>{
   console.log("selectedType:", JSON.stringify(selectedType.value));
-  console.log("handleTypeChange:", JSON.stringify(formData.value.type));
-
-  console.log("selectedType:", JSON.stringify(selectedType.value.type));
+   formData.value=selectedType.value;
 }
 
 const isDuplicate = (name) => {
@@ -140,6 +141,7 @@ watch(
         console.log("newItem");
         resetForm();
         editing.value = false;
+        formData.communityId =commId;
         selectedType.value=currentModi.value[0];
 
       }

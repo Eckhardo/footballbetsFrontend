@@ -2,6 +2,7 @@
   <div v-if="loggedIn && loaded" class="container mt-5">
     <!--  Form for Update -->
     <TippModusForm v-if="formData.isVisible"
+                   v-bind:communityId="formData.community.id"
                    v-bind:tippModi="tippModusTypes"
                    v-bind:item="formData.editingItem" @save-item="handleSave"/>
     <!--  List for Read/Edit -->
@@ -83,7 +84,7 @@ const handleSave = async (payload) => {
       if (response.status === 200) {
         formData.value.selectedTippModus = response.data;
       }
-      await retrieveTippModi();
+      await retrieveTippModiForCommunity();
     } catch (e) {
       console.error(e);
       setError(saveMessage(e));
@@ -95,7 +96,7 @@ const handleSave = async (payload) => {
       if (response.status === 201) {
         formData.value.selectedTippModus = response.data;
       }
-      await retrieveTippModi();
+      await retrieveTippModiForCommunity();
     } catch (e) {
       console.error(e);
       setError(saveMessage(e));
@@ -103,12 +104,13 @@ const handleSave = async (payload) => {
   }
 }
 
-const retrieveTippModi = async () => {
-  console.info("retrieveTippModi()", formData.value.community.id);
+const retrieveTippModiForCommunity = async () => {
+  console.info("retrieveTippModi()");
   try {
     const response = await TippModusDataService.getModiForCommunity(formData.value.community.id);
     if (response.status === 200) {
       formData.value.tippModi = response.data;
+      console.log(JSON.stringify(formData.value.tippModi));
       if (formData.value.tippModi.length > 0) {
         formData.value.tippModusType = formData.value.tippModi[0].type;
         tippModusReference.value = formData.value.tippModi[0];
@@ -122,8 +124,11 @@ const retrieveTippModi = async () => {
 }
 const fetchTippModi = async () => {
   try {
-    const response = await TippModusDataService.getModiForCommunity(formData.value.community.id);
+    const response = await TippModusDataService.getModiTypes();
     tippModusTypes.value = response.data;
+    for(const modi of response.data) {
+      console.log(modi);
+    }
   } catch (err) {
     console.error("ERROR retrieve tippModi", JSON.stringify(err));
     setError(saveMessage(err));
@@ -135,7 +140,7 @@ onMounted(async () => {
   await retrieveCommunity();
   if (loggedIn.value) {
     formData.value.communityNotFound = false;
-    await retrieveTippModi();
+    await retrieveTippModiForCommunity();
     await fetchTippModi();
 
   }

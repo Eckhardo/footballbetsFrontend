@@ -10,16 +10,7 @@ class TippModusDataService {
     create(modus) {
         modus.id=null;
         console.log("create new Modus", JSON.stringify(modus));
-        if(modus.type==='ResultTipp'){
-            return http.post("/tippModus/result", modus);
-        }
-        else if(modus.type==='PointTipp'){
-            return http.post("/tippModus/point", modus);
-        }
-        else if(modus.type==='TotoTipp'){
-            return http.post("/tippModus/toto", modus);
-        }
-
+            return http.post("/tippModus", modus);
     }
 
     update(id, modus) {
