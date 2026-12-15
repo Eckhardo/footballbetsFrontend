@@ -12,22 +12,26 @@
         <th>Typ</th>
         <th>Name</th>
         <th>Deadline</th>
-        <th v-if="type==='ResultTipp'">Tendenz Punkte</th>
-        <th v-if="type==='ResultTipp'">Bonus Punkte</th>
-        <th v-if="type==='PointTipp'">Gesamte Punkte</th>
+        <th >Tendenz Punkte</th>
+        <th >Bonus Punkte</th>
+        <th >Gesamte Punkte</th>
         <th>Aktion</th>
       </tr>
       </thead>
       <tbody>
-      <tr v-for="(item) in items" :key="item.id">
-        <td> {{ item.type }}</td>
+      <tr v-for="(item) in itemsRef" :key="item.id">
+        <td> {{ item.modus }}</td>
         <td>{{ item.name }}</td>
         <td>{{ item.deadline }}</td>
         <td v-if="item.type==='ResultTipp'">{{ item.tendencyPoints }}</td>
+        <td v-else></td>
         <td v-if="item.type==='ResultTipp'">{{ item.bonusPoints }}</td>
+        <td v-else></td>
         <td v-if="item.type==='PointTipp'">{{ item.totalPoints }}</td>
+        <td v-else></td>
         <td>
           <button :disabled="isListEmpty" class="btn btn-warning btn-sm me-2" @click="editItem( item)">Ändern</button>
+          <button class="btn btn-danger btn-sm" @click="deleteItem( item)">Löschen</button>
         </td>
       </tr>
       </tbody>
@@ -42,14 +46,10 @@ const props = defineProps({
   items: {
     type: Array,
     default: () => []
-  },
-  type: {
-    type: String,
-    required: true
   }
 })
 const itemsRef = toRef(props, 'items')
-const emit = defineEmits(['edit-item', 'create-item']);
+const emit = defineEmits(['edit-item', 'create-item','delete-item']);
 const createItem = () => {
   emit('create-item', {
     item: null,
@@ -63,6 +63,9 @@ const editItem = (item) => {
   })
 }
 
+const deleteItem = (item) => {
+  emit('delete-item', {item})
+}
 const isListEmpty = computed(() => itemsRef.length === 0);
 
 </script>

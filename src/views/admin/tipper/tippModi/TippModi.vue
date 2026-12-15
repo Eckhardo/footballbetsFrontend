@@ -3,10 +3,13 @@
     <!--  Form for Update -->
     <TippModusForm v-if="formData.isVisible"
                    v-bind:communityId="formData.community.id"
-                   v-bind:tippModi="tippModusTypes"
+                   v-bind:tippModusTypes="tippModusTypes"
+                   v-bind:tippModi="formData.tippModi"
+                   v-bind:tippModusReference="tippModusReference"
                    v-bind:item="formData.editingItem" @save-item="handleSave"/>
     <!--  List for Read/Edit -->
-    <TippModusList v-if="! formData.isVisible" v-bind:type="formData.tippModusType" v-bind:items="formData.tippModi"
+    <TippModusList v-if="! formData.isVisible" v-bind:items="formData.tippModi"
+                   @delete-item="handleDelete"
                    @create-item="handleCreate"
                    @edit-item="handleEdit"/>
   </div>
@@ -25,8 +28,9 @@ import TippModusDataService from "@/service/tipps/TippModusDataService.js";
 
 import TippModusForm from "./TippModusForm.vue";
 import TippModusList from "./TippModusList.vue";
+import {useMessage} from "@/composables/useMessage.js";
 
-
+const {setMessage} = useMessage();
 const {setError} = useError();
 const umsInfoStore = useUmsInfoStore();
 const {loggedIn, path} = storeToRefs(umsInfoStore);
@@ -38,7 +42,6 @@ const formData = ref(
       community: null,
       tippModi: [],
       editingItem: null,
-      tippModusType: null,
       isVisible: false,
     }
 )
@@ -54,6 +57,29 @@ const handleEdit = (payload) => {
   formData.value.isVisible = payload.isVisible;
 }
 
+
+const handleDelete = (payload) => {
+  console.log("handleDelete", JSON.stringify(payload));
+  if (window.confirm('Are you sure you want to delete this item? This action cannot be undone.')) {
+    // If the user confirms, proceed with the deletion logic
+    confirmDelete(payload.item);
+  }
+}
+const confirmDelete = async (item) => {
+
+  try {
+    console.log("confirmDelete", JSON.stringify(item));
+    const response = await TippModusDataService.delete(item.id);
+    if (response.status === 204) {
+      await retrieveTippModiForCommunity();
+      setMessage("Eintrag gelöscht");
+    }
+  } catch (err) {
+    console.error("ERROR delete item", err.message);
+    setError(saveMessage(err));
+  }
+
+}
 const retrieveCommunity = async () => {
   console.info("retrieveCommunity()", path.value);
   try {
@@ -68,22 +94,16 @@ const retrieveCommunity = async () => {
   }
 }
 const handleSave = async (payload) => {
-
   if (!payload.name) {
     handleError('Name is required');
     formData.value.isVisible = true;
     return;
   }
-
-  console.log("handleSave", JSON.stringify(payload));
-
+  console.log("handleSave:", JSON.stringify(payload));
   formData.value.isVisible = false;
   if (payload.id) {
     try {
-      const response = await TippModusDataService.update(payload.id, payload);
-      if (response.status === 200) {
-        formData.value.selectedTippModus = response.data;
-      }
+       await TippModusDataService.update(payload.id, payload);
       await retrieveTippModiForCommunity();
     } catch (e) {
       console.error(e);
@@ -92,10 +112,7 @@ const handleSave = async (payload) => {
   } else {
     try {
 
-      const response = await TippModusDataService.create(payload);
-      if (response.status === 201) {
-        formData.value.selectedTippModus = response.data;
-      }
+    await TippModusDataService.create(payload);
       await retrieveTippModiForCommunity();
     } catch (e) {
       console.error(e);
@@ -112,8 +129,7 @@ const retrieveTippModiForCommunity = async () => {
       formData.value.tippModi = response.data;
       console.log(JSON.stringify(formData.value.tippModi));
       if (formData.value.tippModi.length > 0) {
-        formData.value.tippModusType = formData.value.tippModi[0].type;
-        tippModusReference.value = formData.value.tippModi[0];
+       tippModusReference.value = formData.value.tippModi[0];
       }
       loaded.value = true;
     }
@@ -126,13 +142,21 @@ const fetchTippModi = async () => {
   try {
     const response = await TippModusDataService.getModiTypes();
     tippModusTypes.value = response.data;
-    for(const modi of response.data) {
-      console.log(modi);
-    }
   } catch (err) {
     console.error("ERROR retrieve tippModi", JSON.stringify(err));
     setError(saveMessage(err));
   }
+}
+
+const handleError = (message) => {
+  const error = {
+    response: {
+      data: {
+        detail: message
+      }
+    }
+  }
+  setError(saveMessage(error));
 }
 
 onMounted(async () => {

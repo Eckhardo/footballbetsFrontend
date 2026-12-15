@@ -7,7 +7,7 @@
           <label for="name" class="form-label  fw-bold">Type</label>
           <select id="compId" class="form-select  w-auto border border-3 " v-model="selectedType"
                   @change="handleTypeChange" required>
-            <option v-for="modus in currentModi" :value="modus" :key="modus.type">
+            <option v-for="modus in tippModusTypes" :value="modus" :key="modus.type">
               {{ modus.type }}
             </option>
           </select>
@@ -57,11 +57,19 @@ const props = defineProps({
     type: Object,
     required: false
   },
+  tippModusTypes: {
+    type: Array,
+    default: () => []
+  },
   tippModi: {
     type: Array,
     default: () => []
   },
-  communityId:{
+  tippModusReference: {
+    type: Object,
+    required: false
+  },
+  communityId: {
     type: Number,
     required: true
   }
@@ -69,20 +77,20 @@ const props = defineProps({
 
 const initialForm = {
   id: '',
-  modus:'',
+  modus: '',
   name: '',
   type: '',
   deadline: 0,
   communityId: '',
-  selectedTippModus: '',
   bonusPoints: '',
   totalPoints: ''
 };
 const editing = ref(false);
-const selectedType=ref(null);
+const selectedType = ref(null);
 // Initialize with a shallow copy
 const formData = ref({...initialForm})
-
+const tippModusTypes = toRef(props, 'tippModusTypes');
+const defaultModus = toRef(props, 'tippModusReference');
 const currentModi = toRef(props, 'tippModi');
 const commId = toRef(props, 'communityId');
 
@@ -114,9 +122,11 @@ const handleError = (message) => {
   }
   setError(saveMessage(error));
 }
-const handleTypeChange=(event)=>{
+const handleTypeChange = (event) => {
   console.log("selectedType:", JSON.stringify(selectedType.value));
-   formData.value=selectedType.value;
+  formData.value.modus = selectedType.value.modus;
+  formData.value.type = selectedType.value.type;
+  console.log(" formData.value:", JSON.stringify( formData.value));
 }
 
 const isDuplicate = (name) => {
@@ -128,6 +138,17 @@ const isDuplicate = (name) => {
   return false;
 }
 
+const setType = (givenType) => {
+  console.log(":given ", JSON.stringify(givenType));
+  for (const type of tippModusTypes.value) {
+    console.log(":type ", JSON.stringify(type));
+    if (type.modus === givenType.modus) {
+      return type;
+    }
+  }
+  return null;
+}
+
 // Watcher reagiert auf Änderungen des übergebenen Objekts
 watch(
     () => props.item,
@@ -136,14 +157,19 @@ watch(
         console.log(":new item", JSON.stringify(newItem));
         // Tiefenkopie erstellen, um Referenzen zu trennen
         formData.value = {...newItem};
+        formData.value.commId = newItem.commId;
+        selectedType.value = setType(formData.value);
         editing.value = true;
       } else {
-        console.log("newItem");
+        console.log("tippModusReference:", JSON.stringify(defaultModus.value));
         resetForm();
         editing.value = false;
-        formData.communityId =commId;
-        selectedType.value=currentModi.value[0];
+        formData.value.communityId = commId.value;
+        selectedType.value = setType(defaultModus.value);
+        formData.value.type = selectedType.value.type;
+        formData.value.modus = selectedType.value.modus;
 
+        console.log(" formData.value:", JSON.stringify(formData.value));
       }
     },
     {immediate: true, deep: true}
