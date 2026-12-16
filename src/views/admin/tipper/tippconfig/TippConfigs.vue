@@ -1,5 +1,5 @@
 <template>
-
+{{umsInfoStore.umsInfo}}
   <div v-if="loggedIn && loaded" class="container mt-5">
     <!--  Form for Update -->
     <TippConfigForm v-if="formData.isVisible" v-bind:tippModi="formData.tippModi"
@@ -23,11 +23,12 @@ import TippConfigDataService from "@/service/tipps/TippConfigDataService.js";
 import TippModusDataService from "@/service/tipps/TippModusDataService.js";
 import TippConfigForm from "./TippConfigForm.vue";
 import TippConfigList from "./TippConfigList.vue";
+import CompDataService from "../../../../service/competition/CompDataService.js";
 
 const {setError} = useError();
 const {setMessage} = useMessage();
 const umsInfoStore = useUmsInfoStore();
-const {loggedIn, path} = storeToRefs(umsInfoStore);
+const {loggedIn, defaultCommunityId,defaultCompetitionId} = storeToRefs(umsInfoStore);
 
 const loaded = ref(false);
 const formData = ref(
@@ -43,7 +44,7 @@ const formData = ref(
 )
 const retrieveCommunity = async () => {
   try {
-    const response = await CommunityDataService.getByName(path.value);
+    const response = await CommunityDataService.get(defaultCommunityId.value);
     if (response.status === 200) {
       formData.value.community = response.data;
     }
@@ -56,7 +57,7 @@ const retrieveCommunity = async () => {
 
 const retrieveCompetition = async () => {
   try {
-    const response = await CompMembDataService.findCurrentCompetition(formData.value.community.id);
+    const response = await CompDataService.get(defaultCompetitionId.value);
     if (response.status === 200) {
       formData.value.competition = response.data;
     }
@@ -68,7 +69,7 @@ const retrieveCompetition = async () => {
 
 const retrieveCompMemb = async () => {
   try {
-    const response = await CompMembDataService.findOne(formData.value.community.id, formData.value.competition.id);
+    const response = await CompMembDataService.findOne(defaultCommunityId.value, defaultCompetitionId.value);
     if (response.status === 200) {
       formData.value.compMemb = response.data;
     }
@@ -79,7 +80,7 @@ const retrieveCompMemb = async () => {
 }
 const retrieveTippModi = async () => {
   try {
-    const response = await TippModusDataService.getModiForCommunity(formData.value.community.id);
+    const response = await TippModusDataService.getModiForCommunity(defaultCommunityId.value);
     if (response.status === 200) {
       formData.value.tippModi = response.data;
       if (formData.value.tippModi.length > 0) {
